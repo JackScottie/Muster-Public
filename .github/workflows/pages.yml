@@ -45,4 +45,5 @@ jobs:
           exit 1
       - name: Deploy Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        # Use REST artifact discovery; the newer internal lookup returns no artifacts.
+        uses: actions/deploy-pages@v4.0.0
