@@ -5,6 +5,10 @@ body.card-layout #top{display:none!important}
 #uniform-card{position:relative;z-index:1;width:min(100%,680px);height:calc(100dvh - 32px);min-height:660px;max-height:1100px;display:flex;flex-direction:column;background:#111720;border:1px solid #556070;border-radius:22px;overflow:hidden;box-shadow:0 24px 90px #000a, inset 0 0 0 4px #ffffff05}
 .card-header{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);flex:none}
 .card-brand{font-weight:800;letter-spacing:.25em;font-size:15px;color:var(--accent)}
+#uniform-card>.groups{display:flex;flex:none;gap:4px;margin:0;padding:4px 12px 8px;border:0;border-bottom:1px solid var(--line)}
+#uniform-card>.groups .grp{flex:1;min-height:34px;padding:6px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--dim);font:inherit;font-size:13px;cursor:pointer}
+#uniform-card>.groups .grp[aria-pressed="true"]{background:#ffffff0d;border-color:#ffffff25;color:var(--text)}
+#uniform-card>.groups .grp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 body.card-layout .branch-wheel{margin-left:auto;background:none;border:0;padding:0;display:block;min-width:0}
 body.card-layout .branch-wheel>label,body.card-layout .branch-wheel button,body.card-layout .branch-wheel output{display:none}
 body.card-layout .branch-wheel select{background:#171e29;border:1px solid #ffffff20;width:180px;min-height:36px;font-size:14px}

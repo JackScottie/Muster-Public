@@ -30,6 +30,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();if(ca
 // The model action opens the front face so the mannequin remains visible.
 $('#inspect-model').addEventListener('click',()=>{if(card.classList.contains('show-back'))details.click();});
 await import('./main.js');
+// Keep both existing collections accessible after hiding the old navigation.
+const collections = $('#branches .groups');
+collections.setAttribute('role', 'group');
+collections.setAttribute('aria-label', 'Uniform collection');
+header.after(collections);
 function syncCaption(){const u=window.__muster.state.uniform;if(!u)return;$('#card-name').textContent=u.short;$('#card-era').textContent=u.period?u.period+' · '+u.era:u.category+' · Today';}
 new MutationObserver(syncCaption).observe($('#i-name'),{childList:true,characterData:true,subtree:true});
 syncCaption();

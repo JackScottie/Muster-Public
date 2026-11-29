@@ -203,6 +203,9 @@ BRANCHES.forEach((b) => {
 });
 function showGroup(gid) {
   state.group = gid;
+  for (const button of groupSwitch.querySelectorAll('.grp')) {
+    button.setAttribute('aria-pressed', button.dataset.group === gid ? 'true' : 'false');
+  }
   for (const el of branchNav.querySelectorAll("[data-group]")) {
     if (el.classList.contains("grp")) el.setAttribute("aria-pressed", el.dataset.group === gid ? "true" : "false");
     else el.hidden = el.dataset.group !== gid;
