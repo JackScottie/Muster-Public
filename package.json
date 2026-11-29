@@ -1,0 +1,14 @@
+{
+  "name": "muster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Muster: a 3D studio for U.S. military and public-service uniforms.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check server.mjs && node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

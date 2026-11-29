@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muster — U.S. Uniform Studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="card.css" />
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="card-layout">
+  <div id="backdrop" aria-hidden="true"></div>
+
+  <header id="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path d="M16 3l11 5v8c0 7-5 11.5-11 13C10 27.5 5 23 5 16V8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 14l6 4 6-4M10 19l6 4 6-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div>
+        <div class="wordmark">MUSTER</div>
+        <div class="sub">U.S. Uniform Studio</div>
+      </div>
+    </div>
+    <nav id="branches" role="tablist" aria-label="Branch"></nav>
+    <div id="mobile-picker">
+      <div><label for="mobile-branch">Branch or agency</label><select id="mobile-branch"></select></div>
+      <div><label for="mobile-uniform">Uniform</label><select id="mobile-uniform"></select></div>
+    </div>
+    <div class="spacer"></div>
+  </header>
+
+  <aside id="list" aria-label="Uniform catalog">
+    <label class="search-label" for="search">Uniform catalog</label>
+    <input id="search" type="search" placeholder="Search all uniforms" autocomplete="off" />
+    <div id="uniforms"></div>
+    <p id="search-status" role="status"></p>
+  </aside>
+
+  <section id="uniform-study" aria-label="Uniform media" hidden>
+    <img id="study-image" alt="" hidden />
+    <video id="study-video" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
+    <canvas id="study-model" aria-label="Rotatable uniform mannequin" hidden></canvas>
+    <p id="study-empty" hidden>Portrait coming soon.</p>
+    <button id="study-preview" type="button" aria-label="Play uniform preview" hidden></button>
+  </section>
+
+<nav id="gallery-wheels" aria-label="Explore uniforms"><div class="browse-context"><span id="browse-context" aria-live="polite"></span><button id="explore-history" type="button" hidden>Explore its history →</button><button id="back-today" type="button" hidden>← Back to today</button></div><div class="gallery-wheel branch-wheel"><label for="branch-wheel">Branch or agency</label><div class="picker-row"><button id="branch-previous" type="button" aria-label="Previous branch">←</button><select id="branch-wheel" aria-describedby="branch-wheel-label"></select><button id="branch-next" type="button" aria-label="Next branch">→</button></div><output id="branch-wheel-label" for="branch-wheel"></output></div><div class="gallery-wheel uniform-wheel"><div class="uniform-choice"><label for="uniform-category">Type<select id="uniform-category"></select></label><label for="uniform-wheel">Uniform</label></div><div class="picker-row"><button id="uniform-previous" type="button" aria-label="Previous uniform">←</button><select id="uniform-wheel" aria-describedby="uniform-wheel-label"></select><button id="uniform-next" type="button" aria-label="Next uniform">→</button></div><output id="uniform-wheel-label" for="uniform-wheel"></output></div><div class="gallery-wheel time-wheel"><label for="time-wheel">Historical example</label><div class="picker-row"><button id="time-previous" type="button" aria-label="Earlier uniform">Earlier</button><select id="time-wheel" aria-describedby="time-wheel-label"></select><button id="time-next" type="button" aria-label="Later uniform">Later</button></div><output id="time-wheel-label" for="time-wheel"></output></div></nav>
+
+  <button id="details" class="pill" aria-controls="info" aria-expanded="false">Uniform details</button>
+  <aside id="info" aria-label="Uniform details" aria-live="polite">
+    <div class="kicker" id="i-kicker"></div>
+    <h1 id="i-name"></h1>
+    <div class="nick" id="i-nick"></div>
+    <p class="summary" id="i-summary"></p>
+    <div class="meta">
+      <div><span>Shown at</span><b id="i-rank"></b></div>
+      <div><span>Worn for</span><b id="i-worn"></b></div>
+    </div>
+    <h3>Components</h3>
+    <ul id="i-components"></ul>
+    <div class="note"></div>
+    <div class="entry-links">
+      <a id="customize-uniform" class="pill" hidden>Customize</a>
+      <button id="inspect-model" type="button" class="pill" hidden>Inspect in 3D</button>
+      <a id="uniform-source" hidden></a>
+      <a id="uniform-careers" hidden></a>
+      <p id="local-hiring" class="note" hidden></p>
+    </div>
+  </aside>
+
+  <script type="module" src="js/card-layout.js"></script>
+</body>
+</html>

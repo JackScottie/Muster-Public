@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muster — Uniform designer</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="designer.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script></head>
+<body><header><a href="index.html">← Gallery</a><h1>Uniform designer</h1><p>Explore a concept. Compare it with the original.</p></header>
+<main><section class="preview" aria-label="Uniform comparison"><figure><figcaption>Original · <span id="original-name"></span></figcaption><canvas id="original" aria-label="Original uniform 3D preview"></canvas></figure><figure><figcaption>Your concept</figcaption><canvas id="design" aria-label="Edited uniform 3D preview"></canvas></figure><p class="note">Drag to orbit · Scroll to zoom. Concepts are not authorized uniforms. The 3D models simplify garment details.</p></section>
+<aside><label>Starting uniform<select id="source"></select></label><form id="controls"></form><label>Design name<input id="name" maxlength="80" value="Crackerjack Mk II"></label><div class="actions"><button id="save">Save copy</button><button id="reset">Reset edits</button><button id="export">Export JSON</button></div><label>Saved on this device<select id="saved"><option value="">Choose a saved design</option></select></label><div class="actions"><button id="load">Load</button><button id="delete">Delete selected</button></div><p id="status" role="status">Loading previews…</p></aside></main>
+<script type="module" src="js/designer.js"></script></body></html>

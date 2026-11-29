@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+screenshots/
+.ai-project/
+.openai/
+.codex/
+.sites-runtime/
+dist/
+*.pem
+*.pfx
+*.key
