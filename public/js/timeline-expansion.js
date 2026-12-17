@@ -115,6 +115,30 @@ export const EXPANDED_HISTORY = [
     "sourceLabel": "Official historical reference"
   },
   {
+    "id": "history-navy-1944-white",
+    "year": 1944,
+    "branch": "navy",
+    "line": "service",
+    "successor": "navy-sdw-enlisted",
+    "name": "WWII Enlisted Whites",
+    "era": "World War II",
+    "components": [
+      "White jumper with plain white collar and cuffs",
+      "Dark neckerchief",
+      "White trousers",
+      "White sailor hat",
+      "Black shoes"
+    ],
+    "source": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/e/enlisted-uniforms.html",
+    "period": "1944",
+    "short": "WWII Enlisted Whites",
+    "rank": "Enlisted sailor",
+    "category": "Historical",
+    "worn": "1944 · Summer liberty ashore",
+    "summary": "Compare the jumper with the 1918 version. The Navy dropped the blue collar and cuffs in 1940 because the dye ran in the wash. Sailors could then wear the plain white jumper for dress occasions too.",
+    "sourceLabel": "Naval History and Heritage Command · Enlisted Uniforms, section 8"
+  },
+  {
     "id": "history-navy-1918-yeoman",
     "year": 1918,
     "branch": "navy",
@@ -227,6 +251,29 @@ export const EXPANDED_HISTORY = [
     "worn": "1778 · Revolutionary War",
     "summary": "Illustrative reconstruction of Continental Marine Green Coat. Dates describe the depicted example, not universal adoption. Clothing varied by role, location and supply.",
     "sourceLabel": "Official historical reference"
+  },
+  {
+    "id": "history-marines-1859-blue",
+    "year": 1859,
+    "branch": "marines",
+    "line": "service",
+    "successor": "usmc-blues",
+    "name": "Marine Blue and White Uniform",
+    "era": "Before the Civil War",
+    "components": [
+      "Single-breasted dark blue frock coat",
+      "White summer trousers",
+      "Dark blue kepi with bugle badge",
+      "Black leather ankle shoes"
+    ],
+    "source": "https://www.marines.mil/portals/1/Publications/Fortitudine%20Vol%2012%20No%203.pdf#page=14",
+    "period": "1859",
+    "short": "Marine Blue and White",
+    "rank": "Marine private",
+    "category": "Historical",
+    "worn": "1859 · Shipboard duty in warm weather",
+    "summary": "Marines at sea paired white summer trousers with a dark blue coat. Its standing collar and single row of brass buttons foreshadow the modern dress blues.",
+    "sourceLabel": "Marine Corps History and Museums Division · Fortitudine, p. 14"
   },
   {
     "id": "history-marines-1918",
@@ -910,6 +957,30 @@ export const EXPANDED_HISTORY = [
     "worn": "2003 · Iraq War",
     "summary": "Illustrative reconstruction of Three-Color Desert Utilities. Dates describe the depicted example, not universal adoption. Clothing varied by role, location and supply.",
     "sourceLabel": "Official historical reference"
+  },
+  {
+    "id": "history-cg-1980-working",
+    "year": 1980,
+    "branch": "coastguard",
+    "line": "field",
+    "successor": "cg-odu",
+    "name": "Coast Guard Working Blue",
+    "era": "Cold War",
+    "components": [
+      "Short-sleeved blue shirt with two flap pockets",
+      "Straight-leg blue slacks",
+      "Black web belt",
+      "Blue working cap",
+      "Black service shoes"
+    ],
+    "source": "https://media.defense.gov/2022/Apr/01/2002968166/-1/-1/0/1980_USCG_UNIFORM_REGS_M1020-6.PDF#page=96",
+    "period": "1980",
+    "short": "Working Blue",
+    "rank": "Enlisted Coast Guardswoman",
+    "category": "Historical",
+    "worn": "1980 · Station duties",
+    "summary": "The open collar and twin chest pockets mark the Working Blue shirt. The straight slacks fall over the shoes, a detail to compare with the cargo trousers and boots of the later Operational Dress Uniform.",
+    "sourceLabel": "Coast Guard Uniform Regulations, 1980 · Figure 3-12"
   },
   {
     "id": "history-cg-2010-odu",

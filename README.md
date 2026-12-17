@@ -1,27 +1,23 @@
 # Muster — U.S. Uniform Studio
 
-Explore U.S. uniforms through collectible-style portrait cards. Choose a branch, category, and uniform; flip the card for details and sources, or explore its historical examples.
+[Browse Muster on GitHub Pages](https://jackscottie.github.io/Muster-Public/)
 
-## Current version
-- 45 current military uniforms and 62 historical examples, with portraits.
-- 25 existing motion previews (23 military and 2 public-service clips).
-- On-card browsing, optional catalog search, and a separate history view.
-- Initial 3D designer with original/concept comparison, local saves, and JSON export. Further designer QA remains on the worklist.
-- Existing public-service entries retained; new public-service work is deferred.
-
-## Run
-Use Launch Muster.cmd or npm start, then open http://127.0.0.1:5250.
-No installation is required; Three.js and media are local.
-Run npm test for catalog, timeline and server checks.
+Explore 48 present-day military uniforms, 66 historical examples and 10 public-service portraits. The gallery includes 45 silent motion previews. These AI illustrations depict fictional people. Garments, insignia and historical details may differ from the sources linked in **Uniform details**.
 
 ## Browse
-Choose a branch at the top of the card, then a category and uniform below the portrait.
-Explore its history opens dated examples; Back to today restores the original modern variant.
-Flip for details reveals components, sources, careers, Customize and Inspect in 3D.
-Find a uniform searches current and historical entries. Motion appears where a video exists.
-Generated portraits and insignia are illustrative; consult linked references for regulations.
 
-## Project work
-The active checklist is [docs/TODO.md](docs/TODO.md). It preserves unfinished work and records the future wearer-narrated video concept.
-No additional video generation or public-sector uniform expansion is currently authorized.
-The public/ directory contains the complete static site and original-quality media. Deploy its contents without resizing or recompressing images.
+- Swipe horizontally across a portrait, use the arrows or press the left and right arrow keys. The sequence wraps around. The branch name opens a branch picker.
+- **Gallery** searches the whole collection. Filter by branch, type, period or video availability. Choose a result to browse just those matches. Use **Clear filters** for the whole collection.
+- **History** opens earlier examples for the selected uniform. **Back to today** restores the exact current variant.
+- **Uniform details** includes components, references and, where available, a 3D model or designer. The designer saves concepts on the current device and exports JSON. Its simplified models can represent multiple variants.
+- **Share** opens the system share sheet or copies a link to the displayed uniform. The social preview represents all six military branches.
+
+## Run locally
+
+Use Node.js 20 or later. Run `npm start` and open [the local viewer](http://127.0.0.1:5250/). The app serves its own media and Three.js. No install step is needed. Add `?demo=1` for a hands-off slideshow.
+
+Run `npm run check` to check the server, catalog, assets and history. With Playwright and Google Chrome available, `node scripts/check-card.cjs` also exercises desktop and touch navigation.
+
+## Publish
+
+The public site deploys from the `public/` directory of [Muster-Public](https://github.com/JackScottie/Muster-Public) using GitHub Actions. The viewer reads `public/js/studies.js`. Each entry needs a full-size portrait and a matching `public/thumbs/<id>.webp`. A video is optional. Use `node scripts/prepare-study-loops.mjs --manifest-only` to index existing previews.

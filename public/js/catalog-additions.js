@@ -1,7 +1,7 @@
 import { AIR_FORCE, MARINES, NAVY, NOAA, USPS } from "./references.js";
 
 const NWU = NAVY + "Chapter-6/6801/";
-const shipboard = "https://www.mynavyhr.navy.mil/Portals/55/Navy%20Uniforms/Uniform%20Regulations/Documents/USFF%20210900Z%20DEC%202023%20-%20Updated%20Org%20Clothing%20Guidance.pdf";
+const shipboard = "https://www.mynavyhr.navy.mil/Portals/55/Navy%20Uniforms/Uniform%20Regulations/Documents/USFF%20210900Z%20DEC%2023%20-%20Updated%20Org%20Clothing%20Guidance.pdf";
 
 function variant(base, entry, changes = {}) {
   const build = Object.fromEntries(Object.entries(base.build).map(([part, spec]) => [part, { ...spec, ...changes[part] }]));

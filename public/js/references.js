@@ -4,13 +4,13 @@ export const NAVY = "https://www.mynavyhr.navy.mil/References/US-Navy-Uniforms/U
 export const AIR_FORCE = "https://www.afpc.af.mil/Portals/70/documents/DRESS%20AND%20APPEARANCE/dafi36-2903.pdf";
 export const SPACE_FORCE = "https://www.spaceforce.mil/News/Article-Display/Article/4277401/space-force-publishes-new-spfi-36-2903-dress-and-appearance/";
 export const COAST_GUARD = "https://www.dcms.uscg.mil/Our-Organization/Assistant-Commandant-for-Human-Resources-CG-1/Personnel-Service-Center-PSC/PSC-BOPS/Uniforms/";
-export const NOAA = "https://omaostg.omao.noaa.gov/sites/default/files/cpc_chapters/NCD_Ch.12.pdf";
+export const NOAA = "https://www.corpscpc.noaa.gov/procedures/corps_directives/chapter_12/ncd_chapter12.pdf";
 export const USPS = "https://about.usps.com/manuals/elm/html/elmc9_011.htm";
 
 export const references = {
   army: ARMY, marines: MARINES, navy: NAVY, airforce: AIR_FORCE,
   spaceforce: SPACE_FORCE, coastguard: COAST_GUARD,
-  nps: "https://www.nps.gov/subjects/policy/upload/DO_43_1-19-00.pdf",
+  nps: "https://www.nps.gov/subjects/policy/do-43.htm",
   sheriff: "https://lasd.org/",
   usphs: "https://www.usphs.gov/",
   usps: USPS, noaa: NOAA,
@@ -52,6 +52,20 @@ export const careers = {
   trooper: ["Find your state government", "https://www.usa.gov/state-governments"],
   fire: ["Find local fire department hiring", "https://www.usa.gov/local-governments"],
 };
+export function updateRecruitment(link, branch) {
+  const entry = branch.group === 'military' && careers[branch.id];
+  link.hidden = !entry;
+  if (!entry) {
+    link.removeAttribute('href');
+    link.textContent = '';
+    return;
+  }
+  [link.textContent, link.href] = entry;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', entry[0] + ' on the official recruiting site (opens in a new tab)');
+}
+
 export const localHiring = {
   police: "Check your city’s police department or municipal jobs page.",
   sheriff: "Hiring is local. Check your county sheriff’s office or county jobs page.",

@@ -1,0 +1,25 @@
+.card-actions {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 12px;
+}
+.card-actions button:last-child { justify-self: end; }
+.card-actions button:nth-child(2) { justify-self: start; }
+a.recruitment:not([hidden]) {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #e0c998;
+  color: #151a22;
+  font: 650 14px/1.3 system-ui, sans-serif;
+  text-decoration: none;
+}
+a.recruitment::after { content: "↗"; font-size: 17px; }
+a.recruitment:hover { background: #f6e2b7; }
+a.recruitment:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+aside .recruitment { margin: 12px 0; }

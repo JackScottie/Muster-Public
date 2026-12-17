@@ -3,6 +3,9 @@ import { AIR_FORCE, COAST_GUARD, MARINES, NAVY } from "./references.js";
 const armyGuide = "https://home.army.mil/jackson/6816/1186/3535/PAM_670-1.pdf";
 const officer = NAVY + "Chapter-3/Male-Officer/";
 const entries = [
+  ["navy-summer-white", "navy", "Service", "Navy Officer Summer White", "Officer example", "Summer office duty, watchstanding and business ashore.", "Short-sleeved white shirt|Shoulder boards|White trousers and belt|Combination cap|White shoes", officer + "Service/Summer-White/", "Navy Uniform Regulations · Summer White", "The open collar and short sleeves distinguish Summer White from Service Dress White. The officer’s shoulder boards sit directly on the shirt."],
+  ["usmc-evening-a", "marines", "Dress", "Marine Corps Evening Dress A", "Officer example", "Formal evening occasions equivalent to civilian white tie.", "Evening dress jacket|White dress shirt|White waistcoat|Miniature medals|Evening dress trousers", MARINES, "MCO 1020.34H · Evening Dress", "The short jacket frames a white waistcoat. That flash of white at the waist distinguishes this officer ensemble from Evening Dress B."],
+  ["af-base-honor", "airforce", "Dress", "Air Force Base Honor Guard", "Enlisted example", "Base ceremonies and military funeral honors.", "Ceremonial cap|Blue ceremonial coat|Shoulder cord|Ceremonial belt|White gloves|Striped trousers", "https://www.honorguard.af.mil/Portals/21/documents/BHG/AFD-151202-031.pdf", "USAF Honor Guard Manual · Chapter 2", "Silver trim traces the cuffs and trouser seams. The ceremonial belt shown here varies with the airman’s assignment in the ceremony."],
   ["navy-sdw-enlisted", "navy", "Dress", "Navy Enlisted Service Dress White", "E-1 through E-6 example", "Prescribed summer service dress.", "White dress jumper|White jumper trousers|Black neckerchief|White sailor hat|Black dress shoes", NAVY + "Chapter-3/Male-Enlisted/Service-Dress/Service-Dress-White/", "Navy Uniform Regulations · Enlisted Service Dress White"],
   ["navy-dinner-blue", "navy", "Dress", "Navy Officer Dinner Dress Blue", "Officer example", "Official evening functions with a civilian black-tie equivalent.", "Double-breasted blue service coat|White dress shirt and black bow tie|Blue dress trousers|Miniature medals|Black shoes", officer + "Dinner-Dress/Dinner-Dress-Blue/", "Navy Uniform Regulations · Officer Dinner Dress Blue"],
   ["usmc-blue-c", "marines", "Dress", "Marine Corps Blue Dress C", "Male enlisted NCO example", "Prescribed dress occasions and uniform of the day.", "Long-sleeve khaki shirt and tie|Blue dress trousers with NCO scarlet stripe|White frame cap|Black dress shoes", MARINES, "MCO 1020.34H · Blue Dress C"],
@@ -18,8 +21,8 @@ const entries = [
   ["cg-dinner-blue", "coastguard", "Dress", "Coast Guard Dinner Dress Blue", "Officer example", "Prescribed evening functions and formal social occasions.", "Single-breasted four-button blue service coat|White shirt and black bow tie|Miniature medals|Blue trousers", "https://media.defense.gov/2020/Jul/09/2002451108/-1/-1/0/CIM_1020_6K.PDF", "COMDTINST M1020.6K · Dinner Dress Blue"],
 ];
 
-export const serviceVariants = entries.map(([id, branch, category, name, rank, worn, parts, source, sourceLabel]) => {
+export const serviceVariants = entries.map(([id, branch, category, name, rank, worn, parts, source, sourceLabel, description]) => {
   const components = parts.split("|");
-  const summary = components.join(", ") + ".";
+  const summary = description ?? components.join(", ") + ".";
   return { id, branch, category, name, short: name, rank, worn, summary, components, source, sourceLabel };
 });

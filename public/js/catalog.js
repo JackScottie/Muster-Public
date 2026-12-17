@@ -171,7 +171,7 @@ export const UNIFORMS = [
     id: "navy-crackerjack", branch: "navy", category: "Dress",
     name: "Service Dress Blue (Enlisted)", short: "SDB Jumper", nickname: "“Crackerjacks”",
     rank: "Petty Officer 2nd Class (E-5)",
-    summary: "The classic sailor suit: a navy-blue wool jumper with a square flap collar trimmed in three white stripes, a black neckerchief, bell-bottom trousers, and the white “Dixie cup” hat. In 2025 senior enlisted leaders talked about retiring it again; the 1970s attempt to do that was reversed by the early 1980s.",
+    summary: "Three white stripes trace the square collar of the Navy’s wool jumper. A black neckerchief, bell-bottom trousers and a white “Dixie cup” hat complete the look sailors call “Crackerjacks.”",
     worn: "Enlisted sailors E-1 to E-6 for ceremonies, liberty, travel and formal events.",
     components: ["Navy-blue wool jumper", "Square flap collar with three white stripes and white stars in the corners", "Black silk neckerchief tied in a square knot", "Bell-bottom trousers", "White “Dixie cup” hat", "Rating badge on the left sleeve; black shoes"],
     build: {

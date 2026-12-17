@@ -15,7 +15,7 @@ export const FIELDS = {
 export function cleanSettings(input = {}) {
   const out = {};
   for (const [key, values] of Object.entries(FIELDS)) if (values.includes(input[key])) out[key] = input[key];
-  for (const key of ['topColor', 'bottomColor', 'coverColor']) if (/^#[0-9a-f]{6}$/i.test(input[key])) out[key] = input[key];
+  for (const key of ['topColor', 'bottomColor', 'coverColor']) if (typeof input[key] === 'string' && /^#[0-9a-f]{6}$/i.test(input[key])) out[key] = input[key];
   if (Number.isInteger(input.buttons) && input.buttons >= 2 && input.buttons <= 8) out.buttons = input.buttons;
   return out;
 }
@@ -40,10 +40,10 @@ export function designUniform(source, input = {}) {
   if (top.type === 'jumper' && o.neckerchief === 'none') top.neckerchief = false;
   if (o.cut && o.cut !== 'original') { b.bottom.flare = o.cut === 'flared'; b.bottom.bloused = o.cut === 'bloused'; }
   if (o.cover && o.cover !== 'original') b.cover = o.cover === 'none' ? null : { type: o.cover, color: '#ecece7', crown: '#ecece7', band: '#101010', visor: '#101010' };
-  if (o.coverColor && b.cover) { b.cover.color = o.coverColor; b.cover.crown = o.coverColor; }
+  if (o.coverColor && b.cover) { b.cover.color = o.coverColor; b.cover.crown = o.coverColor; delete b.cover.pattern; }
   return result;
 }
 export function savedDesign(sourceId, name, settings) {
   if (!SOURCES.some(u => u.id === sourceId)) throw new Error('Unknown military uniform');
-  return { version: 1, sourceId, name: String(name || 'Untitled concept').trim().slice(0, 80), settings: cleanSettings(settings) };
+  return { version: 1, sourceId, name: String(name || '').trim().slice(0, 80) || 'Untitled concept', settings: cleanSettings(settings) };
 }

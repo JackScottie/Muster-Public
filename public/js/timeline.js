@@ -20,6 +20,7 @@ const originalHistory = records.map(([period, branch, key, name, components, sou
 const armySurvey = "https://history.army.mil/html/museums/uniforms/survey_uwa.pdf";
 const soldier1847 = "https://history.army.mil/Portals/143/Images/Publications/Publication%20By%20Title%20Images/A%20Titles/american-soldier-sets/pdf/set-1-1847.pdf";
 const armyStops = [
+  [1942, "1942", "waac-1942", "WAAC Winter Service Uniform", "World War II", "service", "Olive drab service coat|Six-gore skirt|Shirt and tie|Hobby hat|Brown service shoes", "https://history.army.mil/portals/143/Images/Publications/catalog/10-12.pdf", "The Women’s Army Auxiliary Corps (WAAC) received its own service uniform in 1942. The upturned sides of the Hobby hat give this early ensemble its distinctive silhouette."],
   [1814, "1814", "war1812", "War of 1812 Infantry", "War of 1812", "service", "Blue high-collared coat|White trousers|Leather shako|Black shoes", armySurvey, "Enlisted infantry example; wartime supply and regimental clothing varied."],
   [1847, "1847", "mexican-war", "Mexican War Infantry Fatigues", "Mexican-American War", "field", "Light-blue fatigue jacket|Light-blue trousers|Dark-blue forage cap|Leather shoes", soldier1847, "Regular enlisted infantry campaign clothing, distinguished from officers and dragoons."],
   [1863, "1863", "civil-frock", "Civil War Infantry Frock Coat", "Civil War", "service", "Dark-blue frock coat|Sky-blue trousers|Forage cap|Black shoes", armySurvey, "Federal infantry enlisted dress example."],

@@ -14,10 +14,9 @@ for (const { id } of [...UNIFORMS, ...HISTORICAL]) {
   const portrait = [`${id}.png`, `${id}.jpg`].find((file) => files.has(file));
   if (!portrait) continue;
   studies[id] = { portrait };
-  if (!files.has(`${id}.mp4`)) continue;
-
   const film = `${id}-loop.mp4`;
-  if (manifestOnly && !files.has(film)) continue;
+  // Releases can ship an approved loop without its raw take.
+  if (!files.has(film) && (manifestOnly || !files.has(`${id}.mp4`))) continue;
   if (!files.has(film)) {
     const temporary = `${directory}/${id}-loop.partial.mp4`;
     try {
