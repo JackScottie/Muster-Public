@@ -68,13 +68,13 @@ function describe(u, branch) {
   $("#branch-name").textContent = branch.group === "military" ? "U.S. " + branch.name : branch.name;
   picker.value = u.branch;
   const rankGroup = u.name.match(/ \((Enlisted|Officer)\)$/);
-  $("#card-era").textContent = u.period || (rankGroup ? rankGroup[1] + " " : "") + u.category;
+  $("#card-era").textContent = u.period || u.setting || (rankGroup ? rankGroup[1] + " " : "") + u.category;
   const title = rankGroup ? u.name.slice(0, rankGroup.index) : u.name;
   $("#card-name").textContent = title.length > 35 && u.short.length > 6 ? u.short : title;
   $("#card-name").classList.toggle("long-title", $("#card-name").textContent.length > 28);
   $("#intro").textContent = u.period && u.summary.startsWith("Illustrative reconstruction")
     ? [u.era, ...u.components].join(" · ") : u.summary;
-  $("#i-kicker").textContent = branch.full + " · " + (u.period || u.category);
+  $("#i-kicker").textContent = branch.full + " · " + (u.period || u.setting || u.category);
   $("#i-name").textContent = u.name;
   $("#i-nick").textContent = u.nickname || u.era || "";
   $("#i-summary").textContent = u.summary;
@@ -199,6 +199,7 @@ function renderGallery() {
   const branch = branchFilter.value, type = category.value, film = hasFilm.checked;
   results = collectionFor({ collection, branch, type, search: search.value.trim(), film });
   const count = results.items.length;
+  $("#special-note").hidden = collection !== "special";
   for (const button of $("#collection-filters").children) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === collection));
   }
@@ -212,7 +213,7 @@ function renderGallery() {
     const title = document.createElement("strong");
     title.textContent = u.short;
     const subtitle = document.createElement("span");
-    subtitle.textContent = branchById(u.branch).name + " · " + (u.period || u.category);
+    subtitle.textContent = branchById(u.branch).name + " · " + (u.period || u.setting || u.category);
     if (STUDIES[u.id].film) card.classList.add("film");
     card.append(title, subtitle);
     card.onclick = () => choose(u);
@@ -244,12 +245,12 @@ $("#collection-filters").onclick = e => {
   if (!filter) return;
   collection = filter;
   const branch = branchById(branchFilter.value);
-  if (branch && filter !== "all" && branch.group !== (filter === "history" ? "military" : filter)) branchFilter.value = "";
+  if (branch && filter !== "all" && branch.group !== (filter === "public" ? "public" : "military")) branchFilter.value = "";
   renderGallery();
 };
 branchFilter.onchange = () => {
   const branch = branchById(branchFilter.value);
-  if (branch && collection !== "all" && branch.group !== (collection === "history" ? "military" : collection)) collection = "all";
+  if (branch && collection !== "all" && branch.group !== (collection === "public" ? "public" : "military")) collection = "all";
   renderGallery();
 };
 category.onchange = hasFilm.onchange = search.oninput = renderGallery;

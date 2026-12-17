@@ -28,12 +28,12 @@ test("each default sequence wraps in both directions and contains its current po
     assert.ok(nearby(items, u).includes(u));
     assert.equal(adjacent(items, adjacent(items, u, -1), 1), u);
     assert.equal(adjacent(items, items.at(-1), 1), items[0]);
-    assert.ok(items.every(item => Boolean(item.period) === Boolean(u.period)));
+    assert.ok(items.every(item => u.special ? item.special : Boolean(item.period) === Boolean(u.period)));
   }
-  assert.equal(matching({collection:"military"}).length, 48);
-  assert.equal(matching({collection:"history"}).length, 66);
+  assert.equal(matching({collection:"military"}).length, 68);
+  assert.equal(matching({collection:"history"}).length, 67);
   assert.equal(matching({collection:"public"}).length, 10);
-  assert.equal(matching({film:true}).length, 45);
+  assert.equal(matching({film:true}).length, 53);
 });
 
 test("text, branch, type, period and video filters combine", () => {

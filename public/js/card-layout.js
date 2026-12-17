@@ -16,18 +16,18 @@ const category = u => find(u.successor || u.id).category;
 const index = entries.map(u => {
   const b = branchById(u.branch);
   const text = [b.name, b.full, u.name, u.short, u.nickname, u.category, category(u), u.period, u.era,
-    u.line, ...u.components, u.id, u.branch === "marines" ? "usmc" : ""].join(" ");
+    u.line, u.rank, u.setting, u.special ? "special units roles" : "", ...u.components, u.id, u.branch === "marines" ? "usmc" : ""].join(" ");
   return { u, text: normalize(text) };
 });
 
 export function matching({ collection = "all", branch, type, search = "", film } = {}) {
   const terms = normalize(search).split(" ");
-  return index.filter(({ u, text }) => (collection === "all" || collection === section(u))
+  return index.filter(({ u, text }) => (collection === "special" ? u.special : collection === "all" || collection === section(u))
     && (!branch || u.branch === branch) && (!type || category(u) === type)
     && (!film || STUDIES[u.id]?.film) && terms.every(word => text.includes(word))).map(({ u }) => u);
 }
 
-const labels = { all: "All uniforms", military: "Military today", history: "History", public: "Public service" };
+const labels = { all: "All uniforms", military: "Military today", special: "Special units & roles", history: "History", public: "Public service" };
 export function collectionFor(filters) {
   const { branch, type, collection = "all", film, search } = filters;
   const label = [branch ? branchById(branch).name : labels[collection], type, film && "Videos", search && "Search"].filter(Boolean).join(" · ");
@@ -35,7 +35,7 @@ export function collectionFor(filters) {
 }
 
 export function defaultCollection(u) {
-  return collectionFor({ collection: section(u) });
+  return collectionFor({ collection: u.special ? "special" : section(u) });
 }
 
 export function historyOf(u, parent) {

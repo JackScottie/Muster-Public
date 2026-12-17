@@ -11,6 +11,9 @@ export const STUDIES = {
     "portrait": "af-blues.jpg",
     "film": "af-blues-loop.mp4"
   },
+  "af-cct": {
+    "portrait": "af-cct.png"
+  },
   "af-fdu": {
     "portrait": "af-fdu.png",
     "film": "af-fdu-loop.mp4"
@@ -23,13 +26,26 @@ export const STUDIES = {
     "portrait": "af-ocp.jpg",
     "film": "af-ocp-loop.mp4"
   },
+  "af-pj": {
+    "portrait": "af-pj.png",
+    "film": "af-pj-loop.mp4"
+  },
   "af-pt": {
     "portrait": "af-pt.jpg",
     "film": "af-pt-loop.mp4"
   },
+  "af-sere": {
+    "portrait": "af-sere.png"
+  },
   "af-service-dress": {
     "portrait": "af-service-dress.jpg",
     "film": "af-service-dress-loop.mp4"
+  },
+  "af-sr": {
+    "portrait": "af-sr.png"
+  },
+  "af-tacp": {
+    "portrait": "af-tacp.png"
   },
   "army-a2cu": {
     "portrait": "army-a2cu.png",
@@ -38,6 +54,9 @@ export const STUDIES = {
   "army-agsu": {
     "portrait": "army-agsu.jpg",
     "film": "army-agsu-loop.mp4"
+  },
+  "army-airborne": {
+    "portrait": "army-airborne.png"
   },
   "army-apfu": {
     "portrait": "army-apfu.jpg",
@@ -62,9 +81,27 @@ export const STUDIES = {
     "portrait": "army-ocp.jpg",
     "film": "army-ocp-loop.mp4"
   },
+  "army-ranger": {
+    "portrait": "army-ranger.png",
+    "film": "army-ranger-loop.mp4"
+  },
+  "army-ranger-field": {
+    "portrait": "army-ranger-field.png"
+  },
+  "army-sf-field": {
+    "portrait": "army-sf-field.png"
+  },
+  "army-sf-service": {
+    "portrait": "army-sf-service.png",
+    "film": "army-sf-service-loop.mp4"
+  },
   "cg-dinner-blue": {
     "portrait": "cg-dinner-blue.png",
     "film": "cg-dinner-blue-loop.mp4"
+  },
+  "cg-msrt": {
+    "portrait": "cg-msrt.png",
+    "film": "cg-msrt-loop.mp4"
   },
   "cg-odu": {
     "portrait": "cg-odu.jpg",
@@ -81,6 +118,9 @@ export const STUDIES = {
   "cg-sdw": {
     "portrait": "cg-sdw.jpg",
     "film": "cg-sdw-loop.mp4"
+  },
+  "cg-taclet": {
+    "portrait": "cg-taclet.png"
   },
   "cg-tropical": {
     "portrait": "cg-tropical.jpg",
@@ -152,6 +192,9 @@ export const STUDIES = {
   },
   "history-army-og107": {
     "portrait": "history-army-og107.png"
+  },
+  "history-army-sf-2002": {
+    "portrait": "history-army-sf-2002.png"
   },
   "history-army-spanish-war": {
     "portrait": "history-army-spanish-war.png"
@@ -337,9 +380,23 @@ export const STUDIES = {
     "portrait": "navy-sdw-enlisted.png",
     "film": "navy-sdw-enlisted-loop.mp4"
   },
+  "navy-seal-desert": {
+    "portrait": "navy-seal-desert.png"
+  },
+  "navy-seal-dress": {
+    "portrait": "navy-seal-dress.png",
+    "film": "navy-seal-dress-loop.mp4"
+  },
+  "navy-seal-swimmer": {
+    "portrait": "navy-seal-swimmer.png",
+    "film": "navy-seal-swimmer-loop.mp4"
+  },
   "navy-summer-white": {
     "portrait": "navy-summer-white.png",
     "film": "navy-summer-white-loop.mp4"
+  },
+  "navy-swcc": {
+    "portrait": "navy-swcc.png"
   },
   "noaa-sdb": {
     "portrait": "noaa-sdb.png"
@@ -398,6 +455,9 @@ export const STUDIES = {
     "portrait": "usmc-evening-a.png",
     "film": "usmc-evening-a-loop.mp4"
   },
+  "usmc-force-recon": {
+    "portrait": "usmc-force-recon.png"
+  },
   "usmc-mccuu": {
     "portrait": "usmc-mccuu.jpg",
     "film": "usmc-mccuu-loop.mp4"
@@ -409,6 +469,17 @@ export const STUDIES = {
   "usmc-pt": {
     "portrait": "usmc-pt.jpg",
     "film": "usmc-pt-loop.mp4"
+  },
+  "usmc-raider-field": {
+    "portrait": "usmc-raider-field.png"
+  },
+  "usmc-raider-service": {
+    "portrait": "usmc-raider-service.png",
+    "film": "usmc-raider-service-loop.mp4"
+  },
+  "usmc-recon": {
+    "portrait": "usmc-recon.png",
+    "film": "usmc-recon-loop.mp4"
   },
   "usphs-sdb": {
     "portrait": "usphs-sdb.jpg"

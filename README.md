@@ -2,7 +2,11 @@
 
 [Browse Muster on GitHub Pages](https://jackscottie.github.io/Muster-Public/)
 
-Explore 48 present-day military uniforms, 66 historical examples and 10 public-service portraits. The gallery includes 45 silent motion previews. These AI illustrations depict fictional people. Garments, insignia and historical details may differ from the sources linked in **Uniform details**.
+Explore 68 present-day military portraits, 67 historical examples and 10 public-service portraits. The gallery includes 53 silent motion previews. These AI illustrations depict fictional people. Garments, insignia and historical details may differ from the sources linked in **Uniform details**.
+
+## Special units and roles
+
+[Open the collection](https://jackscottie.github.io/Muster-Public/#army-ranger) or choose **Gallery → Special units**. These 21 examples include airborne and specialist roles as well as special operations forces. Field clothing varies by mission. The Afghanistan depiction illustrates a historical grooming exception.
 
 ## Browse
 

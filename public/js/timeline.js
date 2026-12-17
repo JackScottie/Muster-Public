@@ -40,6 +40,16 @@ const armyStops = [
   [2007, "2007", "ucp", "Army Combat Uniform in UCP", "Iraq and Afghanistan wars", "field", "Gray-green digital ACU coat|UCP trousers|UCP patrol cap|Tan boots", "https://www.army.mil/article/228411/acu_pattern_officially_retired_new_uniform_improvements_on_the_way", "Universal Camouflage Pattern retired October 1, 2019; ACU is the garment name, not the pattern."],
 ];
 export const HISTORICAL = [
+  {
+    id: "history-army-sf-2002", branch: "army", year: 2002, period: "2002",
+    special: true, line: "field", era: "War in Afghanistan", successor: "army-sf-field",
+    name: "Special Forces in Afghanistan", short: "Green Beret in Afghanistan",
+    rank: "Army Special Forces soldier", category: "Historical", worn: "Afghanistan, early 2002",
+    summary: "The Army’s history of the campaign describes Special Forces soldiers with full beards and a mix of field layers. This reconstruction shows one wartime example. A green beret does not confer a standing exemption from grooming rules.",
+    components: ["Knit cap", "Fleece jacket", "Load-bearing vest", "Three-color desert trousers", "Desert boots"],
+    source: "https://history.army.mil/portals/143/Images/Publications/catalog/70-100-1.pdf",
+    sourceLabel: "U.S. Army Center of Military History · Weapon of Choice"
+  },
   ...EXPANDED_HISTORY,
   ...originalHistory.map((u) => ({ ...u, year: Number.parseInt(u.period), line: "service", era: u.id === "history-continental-infantry" ? "Revolutionary War" : u.name })),
   ...armyStops.map(([year, period, key, name, era, line, parts, source, summary]) => ({

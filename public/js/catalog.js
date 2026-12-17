@@ -1,4 +1,5 @@
 import { serviceVariants } from "./service-variants.js";
+import { specialUnits } from "./special-units.js";
 import { additions } from "./catalog-additions.js";
 import { entryReferences, references } from "./references.js";
 
@@ -507,7 +508,7 @@ export const UNIFORMS = [
   },
 ];
 
-UNIFORMS.push(...additions(UNIFORMS), ...serviceVariants);
+UNIFORMS.push(...additions(UNIFORMS), ...serviceVariants, ...specialUnits);
 for (const uniform of UNIFORMS) {
   if (uniform.source) continue;
   const specific = entryReferences[uniform.id];
