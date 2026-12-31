@@ -1,6 +1,6 @@
 import { BRANCHES, GROUPS, CATEGORIES, UNIFORMS, branchById } from "./catalog.js";
 import { STUDIES } from "./studies.js";
-import { careers, localHiring, updateRecruitment } from "./references.js";
+import { pathway, updateRecruitment } from "./pathways.js";
 import { PRESENT } from "./timeline.js";
 import { entries, find, collectionFor, defaultCollection, historyOf, adjacent, nearby } from "./card-layout.js";
 import { createViewer } from "./viewer.js";
@@ -86,14 +86,15 @@ function describe(u, branch) {
     return li;
   }));
   $("#illustration").textContent = "AI-generated portraits and videos are illustrative. Check the source for garment and insignia details."
-    + (localHiring[u.branch] ? " Local uniforms vary by department." : "");
+    + (["police", "fire", "trooper", "sheriff"].includes(u.branch) ? " Local uniforms vary by department." : "");
   $("#customize-uniform").hidden = !u.build || branch.group !== "military";
   $("#customize-uniform").href = "designer.html#" + u.id;
   link("#uniform-source", u.source && [u.sourceLabel || "Official uniform reference", u.source]);
-  updateRecruitment($(".recruitment"), branch);
-  link("#uniform-careers", careers[u.branch]);
-  $("#local-hiring").textContent = localHiring[u.branch] || "";
-  $("#local-hiring").hidden = !localHiring[u.branch];
+  const route = pathway(u);
+  updateRecruitment($(".recruitment"), route);
+  link("#uniform-careers", route.secondary || route.primary);
+  $("#local-hiring").textContent = route.note || "";
+  $("#local-hiring").hidden = !route.note;
 }
 
 function thumbnail(u) {
@@ -245,12 +246,12 @@ $("#collection-filters").onclick = e => {
   if (!filter) return;
   collection = filter;
   const branch = branchById(branchFilter.value);
-  if (branch && filter !== "all" && branch.group !== (filter === "public" ? "public" : "military")) branchFilter.value = "";
+  if (branch && filter !== "all" && filter !== "latest" && branch.group !== (filter === "public" ? "public" : "military")) branchFilter.value = "";
   renderGallery();
 };
 branchFilter.onchange = () => {
   const branch = branchById(branchFilter.value);
-  if (branch && collection !== "all" && branch.group !== (collection === "public" ? "public" : "military")) collection = "all";
+  if (branch && collection !== "all" && collection !== "latest" && branch.group !== (collection === "public" ? "public" : "military")) collection = "all";
   renderGallery();
 };
 category.onchange = hasFilm.onchange = search.oninput = renderGallery;

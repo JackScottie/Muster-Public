@@ -41,3 +41,4 @@ for (const { id } of [...UNIFORMS, ...HISTORICAL]) {
 
 const sorted = Object.fromEntries(Object.entries(studies).sort(([a], [b]) => a.localeCompare(b)));
 await writeFile("public/js/studies.js", `export const STUDIES = ${JSON.stringify(sorted, null, 2)};\n`);
+await import("./catalog-index.mjs");

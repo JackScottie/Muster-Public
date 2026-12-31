@@ -1,6 +1,10 @@
+import { fieldRoles } from "./field-roles.js";
 import { serviceVariants } from "./service-variants.js";
 import { specialUnits } from "./special-units.js";
 import { additions } from "./catalog-additions.js";
+import { outerwear } from "./outerwear.js";
+import { operationalGear } from "./operational-gear.js";
+import { publicServiceExpansion } from "./public-service-expansion.js";
 import { entryReferences, references } from "./references.js";
 
 // The uniform catalog: what each branch wears today, as data.
@@ -14,7 +18,7 @@ export const BRANCHES = [
   { id: "airforce", name: "Air Force", full: "United States Air Force", accent: "#5b8fd6", motto: "Aim High … Fly-Fight-Win", founded: 1947 },
   { id: "spaceforce", name: "Space Force", full: "United States Space Force", accent: "#a9b4c2", motto: "Semper Supra", founded: 2019 },
   { id: "coastguard", name: "Coast Guard", full: "United States Coast Guard", accent: "#e4572e", motto: "Semper Paratus", founded: 1790 },
-  // Public service. Most of these have no single national regulation, so city, sheriff, state and fire entries
+  // Public service & spaceflight. Most of these have no single national regulation, so city, sheriff, state and fire entries
   // are archetypes modeled on large, well-documented departments (see docs/RESEARCH-PUBLIC-SERVICE.md).
   { id: "nps", group: "public", name: "Park Ranger", full: "National Park Service", accent: "#8a9a5b", founded: 1916 },
   { id: "police", group: "public", name: "City Police", full: "Municipal Police Department", accent: "#4f7cc4", founded: 1845 },
@@ -23,12 +27,14 @@ export const BRANCHES = [
   { id: "fire", group: "public", name: "Fire Dept.", full: "Fire Department", accent: "#d2382c" },
   { id: "usphs", group: "public", name: "Public Health", full: "U.S. Public Health Service Commissioned Corps", accent: "#d9b64a", motto: "In Officio Salutis", founded: 1798 },
   { id: "noaa", group: "public", name: "NOAA Corps", full: "NOAA Commissioned Officer Corps", accent: "#498cb8" },
+  { id: "nasa", group: "public", name: "NASA", full: "National Aeronautics and Space Administration", accent: "#477dc4" },
+  { id: "spacex", group: "public", name: "SpaceX", full: "SpaceX Commercial Spaceflight", accent: "#6688b1" },
   { id: "usps", group: "public", name: "Postal Service", full: "United States Postal Service", accent: "#6688b1" },
 ];
 for (const b of BRANCHES) b.group ||= "military";
 export const GROUPS = [{ id: "military", name: "Military" }, { id: "public", name: "Public service" }];
 
-export const CATEGORIES = ["Dress", "Service", "Utility", "Physical Training"];
+export const CATEGORIES = ["Dress", "Service", "Utility", "Outerwear", "Physical Training"];
 
 const ARMY_GREEN = "#3f4534", ARMY_TAUPE = "#8f7a69", ARMY_TAN = "#c4ae8a";
 const ARMY_BLUE_COAT = "#1a2033", ARMY_BLUE_TROUSER = "#2a3b5c";
@@ -508,7 +514,9 @@ export const UNIFORMS = [
   },
 ];
 
-UNIFORMS.push(...additions(UNIFORMS), ...serviceVariants, ...specialUnits);
+export const HELD_FOR_NEW_PORTRAIT = new Set();
+UNIFORMS.push(...[...fieldRoles, ...additions(UNIFORMS), ...serviceVariants, ...specialUnits, ...outerwear, ...operationalGear, ...publicServiceExpansion]
+  .filter((u) => !HELD_FOR_NEW_PORTRAIT.has(u.id)));
 for (const uniform of UNIFORMS) {
   if (uniform.source) continue;
   const specific = entryReferences[uniform.id];

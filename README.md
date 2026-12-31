@@ -2,7 +2,7 @@
 
 [Browse Muster on GitHub Pages](https://jackscottie.github.io/Muster-Public/)
 
-Explore 68 present-day military portraits, 67 historical examples and 10 public-service portraits. The gallery includes 53 silent motion previews. These AI illustrations depict fictional people. Garments, insignia and historical details may differ from the sources linked in **Uniform details**.
+Explore 94 present-day military portraits (including 19 outerwear and cold-weather jackets, 7 flight-deck, shipboard and field gear ensembles, and 21 special units), 75 historical examples and 16 public-service portraits. The gallery includes 75 silent motion previews. These AI illustrations depict fictional people. Garments, insignia and historical details may differ from the sources linked in **Uniform details**.
 
 ## Special units and roles
 
@@ -13,7 +13,7 @@ Explore 68 present-day military portraits, 67 historical examples and 10 public-
 - Swipe horizontally across a portrait, use the arrows or press the left and right arrow keys. The sequence wraps around. The branch name opens a branch picker.
 - **Gallery** searches the whole collection. Filter by branch, type, period or video availability. Choose a result to browse just those matches. Use **Clear filters** for the whole collection.
 - **History** opens earlier examples for the selected uniform. **Back to today** restores the exact current variant.
-- **Uniform details** includes components, references and, where available, a 3D model or designer. The designer saves concepts on the current device and exports JSON. Its simplified models can represent multiple variants.
+- **Uniform details** includes components, references and, where available, a 3D model or designer. The 3D mannequin now has a realistic face (Google's open GNM Head model) by default. Use **New face** for a different person, or **Mannequin head** to go back to the sculpted head; the designer uses the same face. The designer saves concepts on the current device and exports JSON. Its simplified models can represent multiple variants.
 - **Share** opens the system share sheet or copies a link to the displayed uniform. The social preview represents all six military branches.
 
 ## Run locally

@@ -30,10 +30,10 @@ test("each default sequence wraps in both directions and contains its current po
     assert.equal(adjacent(items, items.at(-1), 1), items[0]);
     assert.ok(items.every(item => u.special ? item.special : Boolean(item.period) === Boolean(u.period)));
   }
-  assert.equal(matching({collection:"military"}).length, 68);
-  assert.equal(matching({collection:"history"}).length, 67);
-  assert.equal(matching({collection:"public"}).length, 10);
-  assert.equal(matching({film:true}).length, 53);
+  assert.equal(matching({collection:"military"}).length, 103);
+  assert.equal(matching({collection:"history"}).length, 75);
+  assert.equal(matching({collection:"public"}).length, 30);
+  assert.equal(matching({film:true}).length, 75);
 });
 
 test("text, branch, type, period and video filters combine", () => {
@@ -56,4 +56,13 @@ test("history preserves the exact variant and its filtered result set", () => {
   for (const id of ["cg-odu","usmc-blues","navy-sdw-enlisted"]) {
     assert.ok(historyOf(find(id)).items.length >= 2);
   }
+});
+
+test("latest includes corrections and can be narrowed by role or service", () => {
+  assert.equal(matching({collection:"latest"}).length, 23);
+  assert.deepEqual(matching({collection:"latest",branch:"nasa"}), ["nasa-apollo", "nasa-aces", "nasa-mercury", "nasa-gemini", "nasa-apollo-cabin", "nasa-shuttle-training", "nasa-hubble", "nasa-iss", "nasa-blue"].map(find));
+  assert.deepEqual(matching({collection:"latest",branch:"spacex"}), [find("spacex-dragon"), find("spacex-polaris")]);
+  assert.equal(matching({collection:"latest",branch:"navy"}).length, 5);
+  assert.deepEqual(matching({collection:"latest",search:"walking routes"}), [find("usps-shorts")]);
+  assert.equal(matching({collection:"latest",branch:"army"}).length, 3);
 });

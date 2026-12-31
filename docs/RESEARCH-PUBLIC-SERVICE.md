@@ -40,7 +40,7 @@ Two federal groups are formally **"uniformed services"** under law (10 U.S.C. §
 - **VA Police.** Navy police uniform with VA Police patch and badge at veterans' hospitals. Learn more: https://www.va.gov/
 - **U.S. Mint Police.** Navy police uniform with Mint Police patch; guards Fort Knox and the mints. Learn more: https://www.usmint.gov/
 - **Bureau of Prisons correctional officer.** Gray trousers with a white or light-blue shirt, navy blazer for some posts, BOP patch. Learn more: https://www.bop.gov/
-- **Note: plainclothes agencies.** FBI, U.S. Marshals, DEA and ATF agents don't wear uniforms day to day. They wear suits or tactical gear with "POLICE"/"FBI" lettering in raids. They could appear in Muster as a "raid jacket" tactical look, but they have no service uniform.
+- **Federal outerwear.** Track FBI, DEA, ATF and U.S. Marshals identification jackets and the separate CIA protective officer question in [Federal agency jackets](US-STUDIES.md#federal-agency-jackets). Look for dated photographs or issue specifications before treating any example as standard dress.
 
 ## 3. Federal land and natural resources
 

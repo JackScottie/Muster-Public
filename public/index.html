@@ -61,6 +61,10 @@
           <svg aria-hidden="true"><use href="#play"/></svg><span>Play</span>
         </button>
         <button id="close-model" hidden><svg aria-hidden="true"><use href="#back"/></svg> Portrait</button>
+        <div class="face-tools">
+          <button id="face-mode" hidden title="Switch between a realistic face (Google GNM Head) and the sculpted mannequin head"><span>Mannequin head</span></button>
+          <button id="new-face" hidden title="Show a different face"><span>New face</span></button>
+        </div>
       </div>
       <button class="step" id="uniform-next" aria-label="Next uniform" aria-keyshortcuts="ArrowRight">
         <svg aria-hidden="true"><use href="#arrow"/></svg>
@@ -110,17 +114,18 @@
       <button class="close" aria-label="Close gallery" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button>
     </header>
     <div class="filters">
-      <input id="search" aria-label="Search uniforms" type="search" placeholder="Search names, years, equipment…" autocomplete="off">
+      <input id="search" aria-label="Search uniforms" type="search" placeholder="Search roles, years, gear…" autocomplete="off">
       <select id="gallery-branch" aria-label="Filter by branch"></select>
       <select id="uniform-category" aria-label="Filter by type"></select>
     </div>
     <div class="filter-line">
       <div id="collection-filters" role="group" aria-label="Collection">
         <button data-filter="all">All</button>
+        <button data-filter="latest">Latest</button>
         <button data-filter="military">Military</button>
         <button data-filter="special">Special units</button>
         <button data-filter="history">History</button>
-        <button data-filter="public">Public service</button>
+        <button data-filter="public">Public service & spaceflight</button>
       </div>
       <label><input type="checkbox" id="has-film"> With video</label>
     </div>

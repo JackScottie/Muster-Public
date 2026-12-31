@@ -92,7 +92,7 @@ input:not([type=checkbox]), .filters select {
 .filter-line { justify-content: space-between; margin-top: 14px; flex-wrap: wrap }
 .filter-line label { font-size: 14px; display: flex; align-items: center; cursor: pointer; min-height: 40px; gap: 6px }
 input[type=checkbox] { margin: 0; width: 18px; height: 18px; accent-color: var(--gold) }
-#collection-filters { gap: 6px }
+#collection-filters { gap: 6px; flex-wrap: wrap }
 #collection-filters button { padding: 0 14px; color: #c6d1dc; border: 1px solid var(--rule); min-height: 40px }
 #collection-filters [aria-pressed=true] { color: #111a23; background: var(--gold) }
 .result-line { font-size: 13px; color: var(--dim); min-height: 44px; justify-content: space-between }
@@ -181,4 +181,8 @@ li { margin-bottom: 5px }
   #list:not([open]) { display: none }
   #list header { position: sticky; top: 0; background: var(--panel); z-index: 1; padding-block: 2px }
   #uniforms { overflow: visible }
+}
+
+@media (max-width: 480px) {
+  #collection-filters { display: grid; grid-template-columns: repeat(3, 1fr) }
 }

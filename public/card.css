@@ -186,3 +186,8 @@ body {
   @keyframes reveal { from { opacity: 0; transform: translateY(6px) } }
   button, #strip img { transition: color .14s, background-color .14s, opacity .14s, border-color .14s }
 }
+
+/* realistic-face controls on the 3D view (Google GNM Head) */
+.portrait .face-tools { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px }
+.portrait .face-tools button { position: static; width: auto; padding: 0 12px }
+.portrait .face-tools button span { display: inline }

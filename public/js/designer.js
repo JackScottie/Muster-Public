@@ -1,9 +1,10 @@
-import { BRANCHES, branchById } from './catalog.js';
-import { updateRecruitment } from './references.js';
+import { BRANCHES } from './catalog.js';
+import { pathway, updateRecruitment } from './pathways.js';
 import { SOURCES, FIELDS, designUniform, savedDesign } from './designer-spec.js';
 import { Stage } from './stage.js';
 import { buildMannequin, makeSkin } from './mannequin.js';
 import { buildOutfit } from './garments.js';
+import { setRealHead, syncHead } from './real-head.js';
 const $ = s => document.querySelector(s), status = $('#status');
 let source;
 let settings = {}, saved = [], previews = [], timer;
@@ -36,7 +37,7 @@ function selectSource(id, design) {
   settings = { ...design?.settings };
   $('#name').value = design?.name || source.short + ' concept';
   $('#original-name').textContent = source.short;
-  updateRecruitment($('.recruitment'), branchById(source.branch));
+  updateRecruitment($('.recruitment'), pathway(source));
   $('#source').value = source.id;
   $('#gallery').href = 'index.html#' + source.id;
   history.replaceState(null, '', '#' + source.id);
@@ -67,6 +68,7 @@ function replace(preview, uniform) {
   }
   preview.outfit = buildOutfit(uniform); preview.stage.turntable.add(preview.outfit);
   for (const p of preview.body.children) p.visible = !preview.outfit.userData.hide.has(p.name);
+  syncHead(preview.body, preview.outfit.userData.hide);
   preview.stage.render();
 }
 function previewUnavailable() {
@@ -119,7 +121,12 @@ try {
     frame();
     window.addEventListener('resize', frame);
     canvas.addEventListener('webglcontextlost', previewUnavailable);
-    previews.push({stage,body});
+    const preview = {stage,body};
+    previews.push(preview);
+    // Same realistic face (Google GNM Head) as the gallery's 3D view.
+    let face = { real: true, seed: 20261221 };
+    try { face = JSON.parse(localStorage.getItem('muster.face.v1') || 'null') || face; } catch {}
+    if (face.real) setRealHead(body, face.seed).then(() => { syncHead(body, preview.outfit?.userData.hide); stage.render(); }).catch(() => {});
   }
 } catch { previewUnavailable(); }
 selectSource(location.hash.slice(1));

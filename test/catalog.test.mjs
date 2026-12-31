@@ -79,7 +79,7 @@ test("public-service branches are grouped and each has a uniform", () => {
   assert.deepEqual(GROUPS.map((g) => g.id), ["military", "public"]);
   for (const b of BRANCHES) assert.ok(GROUPS.some((g) => g.id === b.group), `${b.id}: group`);
   const pub = BRANCHES.filter((b) => b.group === "public");
-  assert.deepEqual(pub.map((b) => b.id), ["nps", "police", "sheriff", "trooper", "fire", "usphs", "noaa", "usps"]);
+  assert.deepEqual(pub.map((b) => b.id), ["nps", "police", "sheriff", "trooper", "fire", "usphs", "noaa", "nasa", "spacex", "usps"]);
   for (const b of pub) assert.ok(uniformsFor(b.id).length >= 1, `${b.id} has no uniforms`);
 });
 

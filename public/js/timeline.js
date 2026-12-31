@@ -1,4 +1,5 @@
 import { EXPANDED_HISTORY } from "./timeline-expansion.js";
+import { HISTORICAL_OUTERWEAR } from "./historical-outerwear.js";
 export const PRESENT = "Present";
 // Each historical stop names the present-day uniform it led to (its successor), so the time wheel
 // moves along one uniform's lineage instead of jumping to an unrelated uniform.
@@ -51,6 +52,7 @@ export const HISTORICAL = [
     sourceLabel: "U.S. Army Center of Military History · Weapon of Choice"
   },
   ...EXPANDED_HISTORY,
+  ...HISTORICAL_OUTERWEAR,
   ...originalHistory.map((u) => ({ ...u, year: Number.parseInt(u.period), line: "service", era: u.id === "history-continental-infantry" ? "Revolutionary War" : u.name })),
   ...armyStops.map(([year, period, key, name, era, line, parts, source, summary]) => ({
     id: "history-army-" + key, year, period, branch: "army", line, era, name, short: name,

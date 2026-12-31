@@ -1,6 +1,14 @@
 import { STUDIES } from "./studies.js";
 import { branchById } from "./catalog.js";
 
+// Realistic face (Google GNM Head): on by default; the seed picks the person.
+const FACE_KEY = "muster.face.v1";
+function faceSetting() {
+  try { const f = JSON.parse(localStorage.getItem(FACE_KEY) || "null"); if (f && typeof f.real === "boolean") return f; } catch {}
+  return { real: true, seed: 20261221 };
+}
+function saveFace(f) { try { localStorage.setItem(FACE_KEY, JSON.stringify(f)); } catch {} }
+
 export function createViewer({ demo, notify, move }) {
   const $ = s => document.querySelector(s);
   const study = $("#uniform-study");
@@ -11,6 +19,9 @@ export function createViewer({ demo, notify, move }) {
   const canvas = $("#study-model");
   const inspect = $("#inspect-model");
   const close = $("#close-model");
+  const faceMode = $("#face-mode");
+  const newFace = $("#new-face");
+  let face = faceSetting(), headModule = null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let automatic = !reduced.matches && !navigator.connection?.saveData;
   let visible = true, playing = false, timer, request = 0;
@@ -87,13 +98,34 @@ export function createViewer({ demo, notify, move }) {
   function hideModel() {
     modelRequest++;
     if (stage) stage.active = false;
-    canvas.hidden = close.hidden = true;
+    canvas.hidden = close.hidden = faceMode.hidden = newFace.hidden = true;
     inspect.textContent = "Inspect in 3D";
     inspect.disabled = false;
     image.hidden = false;
     preview.hidden = demo || !asset?.film;
   }
   close.onclick = () => { hideModel(); sync(); $("#details").focus(); };
+
+  // Swap between the sculpted mannequin head and a realistic GNM face.
+  async function applyFace() {
+    faceMode.querySelector("span").textContent = face.real ? "Mannequin head" : "Realistic face";
+    newFace.hidden = canvas.hidden || !face.real;
+    try {
+      headModule ??= await import("./real-head.js");
+      faceMode.disabled = newFace.disabled = true;
+      await headModule.setRealHead(mannequin, face.real ? face.seed : null);
+      headModule.syncHead(mannequin, outfit?.userData.hide);
+    } catch {
+      notify("Realistic face unavailable. Showing the mannequin head.");
+      face = { ...face, real: false };
+      faceMode.querySelector("span").textContent = "Realistic face";
+      newFace.hidden = true;
+    } finally {
+      faceMode.disabled = newFace.disabled = false;
+    }
+  }
+  faceMode.onclick = () => { face = { ...face, real: !face.real }; saveFace(face); applyFace(); };
+  newFace.onclick = () => { face = { real: true, seed: (Math.random() * 2 ** 31) >>> 0 }; saveFace(face); applyFace(); };
   inspect.onclick = async () => {
     const id = ++modelRequest;
     inspect.textContent = "Loading 3D…";
@@ -108,6 +140,7 @@ export function createViewer({ demo, notify, move }) {
         mannequin = buildMannequin(makeSkin());
         stage.turntable.add(mannequin);
         stage.start();
+        applyFace();
       }
       if (outfit) {
         stage.turntable.remove(outfit);
@@ -122,10 +155,12 @@ export function createViewer({ demo, notify, move }) {
       outfit = buildOutfit(uniform);
       stage.turntable.add(outfit);
       for (const part of mannequin.children) part.visible = !outfit.userData.hide.has(part.name);
+      headModule?.syncHead(mannequin, outfit.userData.hide);
       stage.setAccent(branchById(uniform.branch).accent);
       stop();
       preview.hidden = image.hidden = empty.hidden = true;
-      canvas.hidden = close.hidden = false;
+      canvas.hidden = close.hidden = faceMode.hidden = false;
+      newFace.hidden = !face.real;
       stage.resize();
       stage.active = true;
       $("#info").close();

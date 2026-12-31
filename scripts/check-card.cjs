@@ -39,14 +39,14 @@ const { once } = require("node:events");
       assert.ok(await page.locator("#details:focus").count());
       await page.click("#browse");
       const grid = page.locator("#uniforms .card");
-      for (const [filter,count] of Object.entries({all:145,military:68,special:21,history:67,public:10})) {
+      for (const [filter,count] of Object.entries({all:208,military:103,special:21,history:75,public:30})) {
         await page.click('[data-filter="'+filter+'"]');
         assert.equal(await grid.count(), count);
       }
       await page.click('[data-filter="all"]');
       assert.ok((await grid.first().boundingBox()).height > 160);
       await page.check("#has-film");
-      assert.equal(await grid.count(),53);
+      assert.equal(await grid.count(),75);
       await page.fill("#search","no matching portrait");
       assert.ok(await page.isDisabled("#shuffle"));
       await page.click("#reset-search");
